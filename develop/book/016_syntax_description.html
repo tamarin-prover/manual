@@ -493,7 +493,15 @@ rules:
   replication  ::=  &gt;REPLICATION(&#39;!&#39; _process (&#39;;&#39; _process)?)
   set_state  ::=  &gt;(&#39;insert&#39; (mset_term: from) &#39;,&#39; (mset_term: to) (&#39;;&#39; _process)?)
   delete_state  ::=  &gt;(&#39;delete&#39; mset_term (&#39;;&#39; _process)?)
-  read_state  ::=  &gt;LOOKUP(&#39;lookup&#39; (mset_term: from) &#39;as&#39; (_lvar: to) &#39;in&#39; (_process: in) (&#39;else&#39; (_process: else))? (&#39;;&#39; _process)?)
+  read_state  ::=  &gt;LOOKUP(&#39;lookup&#39; (mset_term: from) &#39;as&#39; ((_lookup_var_no_suffix | (_typed_lookup_var -&gt; custom_var) | (_any_lookup_var -&gt; any_var)): to) &#39;in&#39; (_process: in) (&#39;else&#39; (_process: else))? (&#39;;&#39; _process)?)
+  _typed_lookup_var  ::=  _lookup_var_no_suffix &#39;:&#39; (ident: variable_type)
+  _any_lookup_var  ::=  _lookup_var_no_suffix &#39;:&#39; &#39;ANY&#39;
+  _lookup_var_no_suffix  ::=  (_lookup_var_identifier -&gt; msg_var_or_nullary_fun) | (_lookup_pub_var -&gt; pub_var) | (_lookup_fresh_var -&gt; fresh_var) | (_lookup_temporal_var -&gt; temporal_var) | (_lookup_nat_var -&gt; nat_var)
+  _lookup_pub_var  ::=  &#39;$&#39; _lookup_var_identifier
+  _lookup_fresh_var  ::=  &#39;~&#39; _lookup_var_identifier
+  _lookup_temporal_var  ::=  &#39;#&#39; _lookup_var_identifier
+  _lookup_nat_var  ::=  &#39;%&#39; _lookup_var_identifier
+  _lookup_var_identifier  ::=  (_term_ident: variable_identifier) (&#39;.&#39; natural)?
   set_lock  ::=  &gt;(&#39;lock&#39; mset_term (&#39;;&#39; _process)?)
   remove_lock  ::=  &gt;(&#39;unlock&#39; mset_term (&#39;;&#39; _process)?)
   _condition  ::=  equality_check | _formula
