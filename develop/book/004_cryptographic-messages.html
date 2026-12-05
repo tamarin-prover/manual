@@ -4,385 +4,470 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tamarin Prover Manual</title>
-  <link rel="stylesheet" type="text/css" href="book.css">
-  <script src="book.js"></script>
-  <link rel="stylesheet" href="styles/github.css">
-  <!--    <script src="highlight.pack.js"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
--->
+  <title>Cryptographic Messages – Tamarin Prover Manual</title>
+  <link rel="icon" href="../images/tamarin-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="book.css">
+  <script src="book.js" defer></script>
   </head>
 
-<body class="tamarindoc">
-  <!--[if lte IE 8]>
-    <div class="warning">
-        This old browser is unsupported and will most likely display funky
-        things.
-    </div>
-    <![endif]-->
-  <div id="nav">
-    <button id="toggle-nav">
-      <span class="sr-only">Toggle navigation</span>
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
+<body>
+  <a class="skip-link" href="#page">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="https://tamarin-prover.com/">
+      <img src="../images/tamarin-logo.svg" width="24" height="24" alt="">
+      TAMARIN Prover
+    </a>
+    <nav class="site-nav" aria-label="Tamarin website">
+      <a href="https://tamarin-prover.com/news.html">News</a>
+      <a href="https://tamarin-prover.com/software.html">Software</a>
+      <a href="https://tamarin-prover.com/documentation.html" class="active" aria-current="true">Documentation</a>
+      <a href="https://tamarin-prover.com/about.html">About</a>
+    </nav>
+    <button id="toggle-nav" type="button" aria-controls="toc" aria-expanded="false" hidden>
+      Chapters <span aria-hidden="true">☰</span>
     </button>
-  </div>
-  <div id='toc' class='mobile-hidden'>
-    <ul class='chapter'>
-      <!-- <li><a href='000_prelims.html'><b>0. </b>Preliminaries</a></li> -->
-      <li><a href='001_introduction.html'><b>1. </b> Introduction</a></li>
-      <li><a href='002_installation.html'><b>2. </b> Installation</a></li>
-      <li><a href='003_example.html'><b>3. </b> First Example</a></li>
-      <li><a href='004_cryptographic-messages.html'><b>4. </b> Cryptographic Messages</a></li>
-      <li><a href='005_protocol-specification-rules.html'><b>5. </b> Protocol Specification using Rules</a></li>
-      <li><a href='006_protocol-specification-processes.html'><b>6. </b> Protocol Specification using Processes</a></li>
-      <li><a href='007_property-specification.html'><b>7. </b> Property Specification</a></li>
-      <li><a href='008_accountability.html'><b>8. </b> Accountability</a></li>
-      <li><a href='009_precomputation.html'><b>9. </b> Precomputation</a></li>
-      <li><a href='010_modeling-issues.html'><b>10. </b> Modeling Issues</a></li>
-      <li><a href='011_advanced-features.html'><b>11. </b> Advanced Features</a></li>
-      <li><a href='012_case-studies.html'><b>12.</b> Case Studies</a></li>
-      <li><a href='013_toolchains.html'><b>13.</b> Toolchains</a></li>
-      <li><a href='014_limitations.html'><b>14.</b> Limitations</a></li>
-      <li><a href='015_contact-and-further-reading.html'><b>15.</b> Contact Information and Further Reading</a></li>
-      <li><a href='016_syntax_description.html'><b>16.</b> Syntax Description</a></li>
+  </header>
+  <nav id="toc" aria-label="Manual chapters">
+    <p class="toc-title"><a href="001_introduction.html">Manual for the
+development branch</a></p>
+    <p class="toc-links"><a href="../tex/tamarin-manual.pdf">PDF version</a></p>
+    <ul class="chapter">
+            <li><a href="001_introduction.html"><b>1.</b> Introduction</a>
+              </li>
+            <li><a href="002_installation.html"><b>2.</b> Installation</a>
+              </li>
+            <li><a href="003_example.html"><b>3.</b> Initial Example</a>
+              </li>
+            <li><a href="004_cryptographic-messages.html" aria-current="page"><b>4.</b> Cryptographic
+Messages</a>
+                <div class="page-toc"><ul>
+<li><a href="#sec:cryptographic-messages"
+id="toc-sec:cryptographic-messages">Cryptographic Messages</a>
+<ul>
+<li><a href="#constants" id="toc-constants">Constants</a></li>
+<li><a href="#function-symbols" id="toc-function-symbols">Function
+Symbols</a></li>
+<li><a href="#sec:equational-theories"
+id="toc-sec:equational-theories">Equational theories</a></li>
+<li><a href="#sec:builtin-theories"
+id="toc-sec:builtin-theories">Built-in message theories and other
+built-in features</a></li>
+<li><a href="#sec:reserved-names" id="toc-sec:reserved-names">Reserved
+function symbol names</a></li>
+</ul></li>
+</ul></div>
+              </li>
+            <li><a href="005_protocol-specification-rules.html"><b>5.</b> Model
+Specification using Rules</a>
+              </li>
+            <li><a href="006_protocol-specification-processes.html"><b>6.</b> Model
+Specification using Processes</a>
+              </li>
+            <li><a href="007_property-specification.html"><b>7.</b> Property
+Specification</a>
+              </li>
+            <li><a href="008_accountability.html"><b>8.</b> Accountability</a>
+              </li>
+            <li><a href="009_precomputation.html"><b>9.</b> Precomputation:
+refining sources</a>
+              </li>
+            <li><a href="010_modeling-issues.html"><b>10.</b> Modeling
+Issues</a>
+              </li>
+            <li><a href="011_advanced-features.html"><b>11.</b> Advanced
+Features</a>
+              </li>
+            <li><a href="012_case-studies.html"><b>12.</b> Case
+Studies</a>
+              </li>
+            <li><a href="013_toolchains.html"><b>13.</b> Toolchains</a>
+              </li>
+            <li><a href="014_limitations.html"><b>14.</b> Limitations</a>
+              </li>
+            <li><a href="015_contact-and-further-reading.html"><b>15.</b> Contact
+and Further Reading</a>
+              </li>
+            <li><a href="016_syntax_description.html"><b>16.</b> Syntax
+Description</a>
+              </li>
+          </ul>
+    <ul class="site-links" aria-label="Tamarin website">
+      <li><a href="https://tamarin-prover.com/news.html">News</a></li>
+      <li><a href="https://tamarin-prover.com/software.html">Software</a></li>
+      <li><a href="https://tamarin-prover.com/documentation.html">Documentation</a></li>
+      <li><a href="https://tamarin-prover.com/about.html">About</a></li>
     </ul>
-  </div>
-  <div id='page-wrapper'>
-    <div id='page'>
-      <p class="halfbreak">
-      </p>
-      <h1 id="sec:cryptographic-messages">Cryptographic Messages</h1>
-      <p>Tamarin analyzes protocols with respect to a symbolic model of
-      cryptography. This means cryptographic messages are modeled as
-      terms rather than bit strings.</p>
-      <!--  
-      [^1]: FIXME: Should we write more about terms and equations.
-      -->
-      <p>The properties of the employed cryptographic algorithms are
-      modeled by equations. More concretely, a cryptographic message is
-      either a constant <code>c</code> or a message
-      <code>f(m1,...,mn)</code> corresponding to the application of the
-      <code>n</code>-ary function symbol <code>f</code> to
-      <code>n</code> cryptographic messages <code>m1</code>, …,
-      <code>mn</code>. When specifying equations, we also allow for
-      variables in addition to constants.</p>
-      <h2 id="constants">Constants</h2>
-      <p>We distinguish between these types of constants:</p>
-      <ul>
-      <li><em>Public constants</em> model publicly known atomic messages
-      such as agent identities and labels. We use the notation
-      <code>'ident'</code> to denote public constants in Tamarin. Such
-      constants are of sort <code>pub</code> and can hence be unified
-      with public variables. They are always known by the
-      adversary.</li>
-      <li><em>Functions</em> of arity 0 (see below). A function is
-      always of sort <code>msg</code>, and hence cannot be unified with
-      a public variable. By default the function is public and known by
-      the adversary. If the function is declared private, it is not
-      known by the adversary. However, <em>fresh</em> values are usually
-      a more appropriate modeling of secret values.</li>
-      <li><em>Natural Numbers</em> have only one constant which is
-      written <code>%1</code> or <code>1:nat</code> and models the
-      number one.</li>
-      </ul>
-      <h2 id="function-symbols">Function Symbols</h2>
-      <p>Tamarin supports a fixed set of built-in function symbols and
-      additional user-defined function symbols. The only function
-      symbols available in every Tamarin file are for pairing and
-      projection. The binary function symbol <code>pair</code> models
-      the pair of two messages and the function symbols <code>fst</code>
-      and <code>snd</code> model the projections of the first and second
-      argument. The properties of projection are captured by the
-      following equations:</p>
-      <pre><code>fst(pair(x,y)) = x
+  </nav>
+  <div id="page-wrapper">
+    <main id="page" tabindex="-1">
+            <p class="version-banner">This manual describes the development branch
+        of Tamarin, which may differ from the latest release. Read
+        <a href="https://tamarin-prover.com/manual/master/book/004_cryptographic-messages.html">this page in the manual for the latest release</a>.</p>
+            <h1 id="sec:cryptographic-messages">Cryptographic
+            Messages</h1>
+            <p>Tamarin analyzes protocols with respect to a symbolic
+            model of cryptography. This means cryptographic messages are
+            modeled as terms rather than bit strings.</p>
+            <!--  
+            [^1]: FIXME: Should we write more about terms and equations.
+            -->
+            <p>The properties of the employed cryptographic algorithms
+            are modeled by equations. More concretely, a cryptographic
+            message is either a constant <code>c</code> or a message
+            <code>f(m1,...,mn)</code> corresponding to the application
+            of the <code>n</code>-ary function symbol <code>f</code> to
+            <code>n</code> cryptographic messages <code>m1</code>, …,
+            <code>mn</code>. When specifying equations, we also allow
+            for variables in addition to constants.</p>
+            <h2 id="constants">Constants</h2>
+            <p>We distinguish between these types of constants:</p>
+            <ul>
+            <li><em>Public constants</em> model publicly known atomic
+            messages such as agent identities and labels. We use the
+            notation <code>'ident'</code> to denote public constants in
+            Tamarin. Such constants are of sort <code>pub</code> and can
+            hence be unified with public variables. They are always
+            known by the adversary.</li>
+            <li><em>Functions</em> of arity 0 (see below). A function is
+            always of sort <code>msg</code>, and hence cannot be unified
+            with a public variable. By default the function is public
+            and known by the adversary. If the function is declared
+            private, it is not known by the adversary. However,
+            <em>fresh</em> values are usually a more appropriate
+            modeling of secret values.</li>
+            <li><em>Natural Numbers</em> have only one constant which is
+            written <code>%1</code> or <code>1:nat</code> and models the
+            number one.</li>
+            </ul>
+            <h2 id="function-symbols">Function Symbols</h2>
+            <p>Tamarin supports a fixed set of built-in function symbols
+            and additional user-defined function symbols. The only
+            function symbols available in every Tamarin file are for
+            pairing and projection. The binary function symbol
+            <code>pair</code> models the pair of two messages and the
+            function symbols <code>fst</code> and <code>snd</code> model
+            the projections of the first and second argument. The
+            properties of projection are captured by the following
+            equations:</p>
+            <pre><code>fst(pair(x,y)) = x
 snd(pair(x,y)) = y</code></pre>
-      <p>Tamarin also supports <code>&lt;x,y&gt;</code> as syntactic
-      sugar for <code>pair(x,y)</code> and
-      <code>&lt;x1,x2,...,xn-1,xn&gt;</code> as syntactic sugar for
-      <code>&lt;x1,&lt;x2,..,&lt;xn-1,xn&gt;...&gt;</code>.</p>
-      <p>Additional built-in function symbols can be activated by
-      including one of the following message theories:
-      <code>hashing</code>, <code>asymmetric-encryption</code>,
-      <code>signing</code>, <code>revealing-signing</code>,
-      <code>symmetric-encryption</code>, <code>diffie-hellman</code>,
-      <code>bilinear-pairing</code>, <code>xor</code>, and
-      <code>multiset</code>.</p>
-      <p>To activate message theories <code>t1</code>, …,
-      <code>tn</code>, include the line
-      <code>builtins: t1, ..., tn</code> in your file. The definitions
-      of the built-in message theories are given in Section <a
-      href="#sec:builtin-theories">Built-in message theories</a>.</p>
-      <p>To define function symbols <code>f1</code>, …, <code>fn</code>
-      with arity <code>a1</code>,…,<code>an</code> include the following
-      line in your file:</p>
-      <pre><code>functions: f1/a1, ..., fn/an</code></pre>
-      <p>Tamarin also supports <em>private function symbols</em>. In
-      contrast to regular function symbols, Tamarin assumes that private
-      function symbols cannot be applied by the adversary. Private
-      functions can be used to model functions that implicitly use some
-      secret that is shared between all (honest) users. To make a
-      function private, simply add the attribute <code>[private]</code>
-      after the function declaration. For example, the line</p>
-      <pre><code>functions: f/3, g/2 [private], l/1</code></pre>
-      <p>defines the private function <code>g</code> and the public
-      functions <code>f</code> and <code>l</code>. We will describe in
-      the next section how you can define equations that formalize
-      properties of functions.</p>
-      <p>Functions can be <em>associative and commutative</em> (AC),
-      declared using the attribute <code>[AC]</code>:</p>
-      <pre><code>functions: h/2 [AC]</code></pre>
-      <p>In this case, <code>h</code> has the following properties:</p>
-      <pre><code>h(x, h(y, z)) = h(h(x, y), z) (associativity)
+            <p>Tamarin also supports <code>&lt;x,y&gt;</code> as
+            syntactic sugar for <code>pair(x,y)</code> and
+            <code>&lt;x1,x2,...,xn-1,xn&gt;</code> as syntactic sugar
+            for
+            <code>&lt;x1,&lt;x2,..,&lt;xn-1,xn&gt;...&gt;</code>.</p>
+            <p>Additional built-in function symbols can be activated by
+            including one of the following message theories:
+            <code>hashing</code>, <code>asymmetric-encryption</code>,
+            <code>signing</code>, <code>revealing-signing</code>,
+            <code>symmetric-encryption</code>,
+            <code>diffie-hellman</code>, <code>bilinear-pairing</code>,
+            <code>xor</code>, and <code>multiset</code>.</p>
+            <p>To activate message theories <code>t1</code>, …,
+            <code>tn</code>, include the line
+            <code>builtins: t1, ..., tn</code> in your file. The
+            definitions of the built-in message theories are given in
+            Section <a href="#sec:builtin-theories">Built-in message
+            theories</a>.</p>
+            <p>To define function symbols <code>f1</code>, …,
+            <code>fn</code> with arity <code>a1</code>,…,<code>an</code>
+            include the following line in your file:</p>
+            <pre><code>functions: f1/a1, ..., fn/an</code></pre>
+            <p>Tamarin also supports <em>private function symbols</em>.
+            In contrast to regular function symbols, Tamarin assumes
+            that private function symbols cannot be applied by the
+            adversary. Private functions can be used to model functions
+            that implicitly use some secret that is shared between all
+            (honest) users. To make a function private, simply add the
+            attribute <code>[private]</code> after the function
+            declaration. For example, the line</p>
+            <pre><code>functions: f/3, g/2 [private], l/1</code></pre>
+            <p>defines the private function <code>g</code> and the
+            public functions <code>f</code> and <code>l</code>. We will
+            describe in the next section how you can define equations
+            that formalize properties of functions.</p>
+            <p>Functions can be <em>associative and commutative</em>
+            (AC), declared using the attribute <code>[AC]</code>:</p>
+            <pre><code>functions: h/2 [AC]</code></pre>
+            <p>In this case, <code>h</code> has the following
+            properties:</p>
+            <pre><code>h(x, h(y, z)) = h(h(x, y), z) (associativity)
 h(x, y) = h(y, x) (commutativity)</code></pre>
-      <p>Note that <code>AC</code> functions must necessarily be of
-      arity 2, and can be written in infix notation, for example,
-      <code>h(x, y)</code> can be written as <code>x h y</code>.
-      Function attributes can be combined, for example a function can be
-      <code>AC</code> and <code>private</code>:</p>
-      <pre><code>functions: k/2 [AC, private]</code></pre>
-      <p>A function can also have the <em>No Deconstruction Chain</em>
-      (NDC) property (see <span class="citation"
-      data-cites="DKK-csf26">(Dreier, Klein, and Kremer 2026)</span> for
-      details). This property, which only depends on the functions and
-      equational theory (and <em>not</em> the protocol model), allows
-      Tamarin to eliminate certain branches in its internal reasoning.
-      For all functions with non subterm-convergent equations, Tamarin
-      automatically detects if a function has this property, and
-      annotates such functions with the attribute <code>[NDC]</code>
-      when exporting proofs. This avoids re-checking whether a function
-      has the property when loading a file again. Functions can also be
-      manually annotated, but note that incorrectly declaring a function
-      to have the <code>NDC</code> property can lead to incorrect
-      results.</p>
-      <p>As the intruder rules can differ between trace and equivalence
-      mode, Tamarin will do the same check in equivalence mode. If a
-      function has the property in equivalence mode, it will be
-      annotated with <code>[NDC-diff]</code>. Note that functions can be
-      <code>NDC</code>, <code>NDC-diff</code>, or both.</p>
-      <p>The automatic check whether functions have the <code>NDC</code>
-      or <code>NDC-diff</code> property can be disabled using the
-      <code>--no-ndc</code> flag in the command line.</p>
-      <h2 id="sec:equational-theories">Equational theories</h2>
-      <p>Equational theories can be used to model properties of
-      functions, e.g., that symmetric decryption is the inverse of
-      symmetric encryption whenever both use the same key. The syntax
-      for adding equations to the context is:</p>
-      <pre><code>equations: lhs1 = rhs1, ..., lhsn = rhsn</code></pre>
-      <p>Both <code>lhs</code> and <code>rhs</code> can contain
-      variables, but no public constants, and all variables on the right
-      hand side must also appear on the left hand side. The symbolic
-      proof search used by Tamarin supports a certain class of
-      user-defined equations, namely <em>convergent</em> equational
-      theories that have the <em>finite variant property</em> <span
-      class="citation" data-cites="Comon-LundhD05">(Comon-Lundh and
-      Delaune 2005)</span>. Note that Tamarin does <em>not</em> check
-      whether the given equations belong to this class, so writing
-      equations outside this class can cause <em>non-termination or
-      incorrect results</em>.</p>
-      <p>Also note that Tamarin’s reasoning is particularly efficient
-      when considering only <em>subterm-convergent</em> equations, i.e.,
-      if the right-hand-side is either a ground term (i.e., it does not
-      contain any variables) or a proper subterm of the left-hand-side.
-      These equations are thus preferred if they are sufficient to model
-      the required properties, as moreover they have the finite variant
-      property and are convergent. Tamarin issues a warning if the
-      equational theory is <em>not</em> subterm-convergent to remind
-      users that one needs to guarantee convergence and the finite
-      variant property in this case.</p>
-      <p>Note that associativity and commutativity need to be specified
-      by annotating the concerned functions (see above) rather than by
-      writing the corresponding equations.</p>
-      <p>Some built-in message theories such as
-      <code>diffie-hellman</code>, <code>bilinear-pairing</code>, and
-      <code>natural-numbers</code> include special features or
-      optimizations, and cannot be equivalently defined using functions
-      and equations. For other theories such as <code>xor</code> and
-      <code>multiset</code> it is often simpler to use the built-in to
-      avoid specification errors. All other built-in message theories
-      can be equivalently defined by using <code>functions: ...</code>
-      and <code>equations: ...</code> and we will see some examples of
-      allowed equations in the next section.</p>
-      <h2 id="sec:builtin-theories">Built-in message theories and other
-      built-in features</h2>
-      <p>In the following, we write <code>f/n</code> to denote that the
-      function symbol <code>f</code> is <code>n</code>-ary.</p>
-      <dl>
-      <dt><code>hashing</code>:</dt>
-      <dd>
-      <p>This theory models a hash function. It defines the function
-      symbol <code>h/1</code> and no equations.</p>
-      </dd>
-      <dt><code>asymmetric-encryption</code>:</dt>
-      <dd>
-      <p>This theory models a public key encryption scheme. It defines
-      the function symbols <code>aenc/2</code>, <code>adec/2</code>, and
-      <code>pk/1</code>, which are related by the equation
-      <code>adec(aenc(m, pk(sk)), sk) = m</code>. Note that as described
-      in <a href="016_syntax_description.html">Syntax Description</a>,
-      <code>aenc{x,y}pkB</code> is syntactic sugar for
-      <code>aenc(&lt;x,y&gt;, pkB)</code>.
-      <!-- This is otherwise not mentioned until Ch14: Syntax Description --></p>
-      </dd>
-      <dt><code>signing</code>:</dt>
-      <dd>
-      <p>This theory models a signature scheme. It defines the function
-      symbols <code>sign/2</code>, <code>verify/3</code>,
-      <code>pk/1</code>, and <code>true</code>, which are related by the
-      equation <code>verify(sign(m,sk),m,pk(sk)) = true</code>.</p>
-      </dd>
-      <dt><code>revealing-signing</code>:</dt>
-      <dd>
-      <p>This theory models a message-revealing signature scheme. It
-      defines the function symbols <code>revealSign/2</code>,
-      <code>revealVerify/3</code>, <code>getMessage/1</code>,
-      <code>pk/1</code>, and <code>true</code>, which are related by the
-      equations
-      <code>revealVerify(revealSign(m,sk),m,pk(sk)) = true</code> and
-      <code>getMessage(revealSign(m,sk)) = m</code>.</p>
-      </dd>
-      <dt><code>symmetric-encryption</code>:</dt>
-      <dd>
-      <p>This theory models a symmetric encryption scheme. It defines
-      the function symbols <code>senc/2</code> and <code>sdec/2</code>,
-      which are related by the equation
-      <code>sdec(senc(m,k),k) = m</code>.</p>
-      </dd>
-      <dt><code>diffie-hellman</code>:</dt>
-      <dd>
-      <p>This theory models Diffie-Hellman groups. It defines the
-      function symbols <code>inv/1</code>, <code>1/0</code>,
-      <code>DH_neutral/0</code>, and the symbols <code>^</code> and
-      <code>*</code>. We use <code>g ^ a</code> to denote exponentiation
-      in the group and <code>*</code>, <code>inv</code> and
-      <code>1</code> to model the (multiplicative) abelian group of
-      exponents (the integers modulo the group order). The set of
-      defined equations is:</p>
-      </dd>
-      </dl>
-      <pre><code>(x^y)^z  = x^(y*z)
+            <p>Note that <code>AC</code> functions must necessarily be
+            of arity 2, and can be written in infix notation, for
+            example, <code>h(x, y)</code> can be written as
+            <code>x h y</code>. Function attributes can be combined, for
+            example a function can be <code>AC</code> and
+            <code>private</code>:</p>
+            <pre><code>functions: k/2 [AC, private]</code></pre>
+            <p>A function can also have the <em>No Deconstruction
+            Chain</em> (NDC) property (see <span class="citation"
+            data-cites="DKK-csf26">(Dreier, Klein, and Kremer
+            2026)</span> for details). This property, which only depends
+            on the functions and equational theory (and <em>not</em> the
+            protocol model), allows Tamarin to eliminate certain
+            branches in its internal reasoning. For all functions with
+            non subterm-convergent equations, Tamarin automatically
+            detects if a function has this property, and annotates such
+            functions with the attribute <code>[NDC]</code> when
+            exporting proofs. This avoids re-checking whether a function
+            has the property when loading a file again. Functions can
+            also be manually annotated, but note that incorrectly
+            declaring a function to have the <code>NDC</code> property
+            can lead to incorrect results.</p>
+            <p>As the intruder rules can differ between trace and
+            equivalence mode, Tamarin will do the same check in
+            equivalence mode. If a function has the property in
+            equivalence mode, it will be annotated with
+            <code>[NDC-diff]</code>. Note that functions can be
+            <code>NDC</code>, <code>NDC-diff</code>, or both.</p>
+            <p>The automatic check whether functions have the
+            <code>NDC</code> or <code>NDC-diff</code> property can be
+            disabled using the <code>--no-ndc</code> flag in the command
+            line.</p>
+            <h2 id="sec:equational-theories">Equational theories</h2>
+            <p>Equational theories can be used to model properties of
+            functions, e.g., that symmetric decryption is the inverse of
+            symmetric encryption whenever both use the same key. The
+            syntax for adding equations to the context is:</p>
+            <pre><code>equations: lhs1 = rhs1, ..., lhsn = rhsn</code></pre>
+            <p>Both <code>lhs</code> and <code>rhs</code> can contain
+            variables, but no public constants, and all variables on the
+            right hand side must also appear on the left hand side. The
+            symbolic proof search used by Tamarin supports a certain
+            class of user-defined equations, namely <em>convergent</em>
+            equational theories that have the <em>finite variant
+            property</em> <span class="citation"
+            data-cites="Comon-LundhD05">(Comon-Lundh and Delaune
+            2005)</span>. Note that Tamarin does <em>not</em> check
+            whether the given equations belong to this class, so writing
+            equations outside this class can cause <em>non-termination
+            or incorrect results</em>.</p>
+            <p>Also note that Tamarin’s reasoning is particularly
+            efficient when considering only <em>subterm-convergent</em>
+            equations, i.e., if the right-hand-side is either a ground
+            term (i.e., it does not contain any variables) or a proper
+            subterm of the left-hand-side. These equations are thus
+            preferred if they are sufficient to model the required
+            properties, as moreover they have the finite variant
+            property and are convergent. Tamarin issues a warning if the
+            equational theory is <em>not</em> subterm-convergent to
+            remind users that one needs to guarantee convergence and the
+            finite variant property in this case.</p>
+            <p>Note that associativity and commutativity need to be
+            specified by annotating the concerned functions (see above)
+            rather than by writing the corresponding equations.</p>
+            <p>Some built-in message theories such as
+            <code>diffie-hellman</code>, <code>bilinear-pairing</code>,
+            and <code>natural-numbers</code> include special features or
+            optimizations, and cannot be equivalently defined using
+            functions and equations. For other theories such as
+            <code>xor</code> and <code>multiset</code> it is often
+            simpler to use the built-in to avoid specification errors.
+            All other built-in message theories can be equivalently
+            defined by using <code>functions: ...</code> and
+            <code>equations: ...</code> and we will see some examples of
+            allowed equations in the next section.</p>
+            <h2 id="sec:builtin-theories">Built-in message theories and
+            other built-in features</h2>
+            <p>In the following, we write <code>f/n</code> to denote
+            that the function symbol <code>f</code> is
+            <code>n</code>-ary.</p>
+            <dl>
+            <dt><code>hashing</code>:</dt>
+            <dd>
+            <p>This theory models a hash function. It defines the
+            function symbol <code>h/1</code> and no equations.</p>
+            </dd>
+            <dt><code>asymmetric-encryption</code>:</dt>
+            <dd>
+            <p>This theory models a public key encryption scheme. It
+            defines the function symbols <code>aenc/2</code>,
+            <code>adec/2</code>, and <code>pk/1</code>, which are
+            related by the equation
+            <code>adec(aenc(m, pk(sk)), sk) = m</code>. Note that as
+            described in <a href="016_syntax_description.html">Syntax
+            Description</a>, <code>aenc{x,y}pkB</code> is syntactic
+            sugar for <code>aenc(&lt;x,y&gt;, pkB)</code>.
+            <!-- This is otherwise not mentioned until Ch14: Syntax Description --></p>
+            </dd>
+            <dt><code>signing</code>:</dt>
+            <dd>
+            <p>This theory models a signature scheme. It defines the
+            function symbols <code>sign/2</code>, <code>verify/3</code>,
+            <code>pk/1</code>, and <code>true</code>, which are related
+            by the equation
+            <code>verify(sign(m,sk),m,pk(sk)) = true</code>.</p>
+            </dd>
+            <dt><code>revealing-signing</code>:</dt>
+            <dd>
+            <p>This theory models a message-revealing signature scheme.
+            It defines the function symbols <code>revealSign/2</code>,
+            <code>revealVerify/3</code>, <code>getMessage/1</code>,
+            <code>pk/1</code>, and <code>true</code>, which are related
+            by the equations
+            <code>revealVerify(revealSign(m,sk),m,pk(sk)) = true</code>
+            and <code>getMessage(revealSign(m,sk)) = m</code>.</p>
+            </dd>
+            <dt><code>symmetric-encryption</code>:</dt>
+            <dd>
+            <p>This theory models a symmetric encryption scheme. It
+            defines the function symbols <code>senc/2</code> and
+            <code>sdec/2</code>, which are related by the equation
+            <code>sdec(senc(m,k),k) = m</code>.</p>
+            </dd>
+            <dt><code>diffie-hellman</code>:</dt>
+            <dd>
+            <p>This theory models Diffie-Hellman groups. It defines the
+            function symbols <code>inv/1</code>, <code>1/0</code>,
+            <code>DH_neutral/0</code>, and the symbols <code>^</code>
+            and <code>*</code>. We use <code>g ^ a</code> to denote
+            exponentiation in the group and <code>*</code>,
+            <code>inv</code> and <code>1</code> to model the
+            (multiplicative) abelian group of exponents (the integers
+            modulo the group order). The set of defined equations
+            is:</p>
+            </dd>
+            </dl>
+            <pre><code>(x^y)^z  = x^(y*z)
 x^1      = x
 x*y      = y*x
 (x*y)*z  = x*(y*z)
 x*1      = x
 x*inv(x) = 1
 DH_neutral^x = DH_neutral</code></pre>
-      <dl>
-      <dt><code>bilinear-pairing</code>:</dt>
-      <dd>
-      <p>This theory models bilinear groups. It extends the
-      <code>diffie-hellman</code> theory with the function symbols
-      <code>pmult/2</code> and <code>em/2</code>. Here,
-      <code>pmult(x,p)</code> denotes the multiplication of the point
-      <code>p</code> by the scalar <code>x</code> and
-      <code>em(p,q)</code> denotes the application of the bilinear map
-      to the points <code>p</code> and <code>q</code>. The additional
-      equations are:</p>
-      </dd>
-      </dl>
-      <pre><code>pmult(x,(pmult(y,p)) = pmult(x*y,p)
+            <dl>
+            <dt><code>bilinear-pairing</code>:</dt>
+            <dd>
+            <p>This theory models bilinear groups. It extends the
+            <code>diffie-hellman</code> theory with the function symbols
+            <code>pmult/2</code> and <code>em/2</code>. Here,
+            <code>pmult(x,p)</code> denotes the multiplication of the
+            point <code>p</code> by the scalar <code>x</code> and
+            <code>em(p,q)</code> denotes the application of the bilinear
+            map to the points <code>p</code> and <code>q</code>. The
+            additional equations are:</p>
+            </dd>
+            </dl>
+            <pre><code>pmult(x,(pmult(y,p)) = pmult(x*y,p)
 pmult(1,p)           = p
 em(p,q)              = em(q,p)
 em(pmult(x,p),q)     = em(p,q)^x</code></pre>
-      <dl>
-      <dt><code>xor</code>:</dt>
-      <dd>
-      <p>This theory models the exclusive-or operation. It adds the
-      function symbols <code>⊕/2</code> (also written as
-      <code>XOR/2</code>) and <code>zero/0</code>. <code>⊕</code> is
-      associative and commutative and satisfies the cancellation
-      equations:</p>
-      </dd>
-      </dl>
-      <pre><code>x ⊕ y       = y ⊕ x
+            <dl>
+            <dt><code>xor</code>:</dt>
+            <dd>
+            <p>This theory models the exclusive-or operation. It adds
+            the function symbols <code>⊕/2</code> (also written as
+            <code>XOR/2</code>) and <code>zero/0</code>. <code>⊕</code>
+            is associative and commutative and satisfies the
+            cancellation equations:</p>
+            </dd>
+            </dl>
+            <pre><code>x ⊕ y       = y ⊕ x
 (x ⊕ y) ⊕ z = x ⊕ (y ⊕ z)
 x ⊕ zero    = x
 x ⊕ x       = zero</code></pre>
-      <dl>
-      <dt><code>multiset</code>:</dt>
-      <dd>
-      <p>This theory introduces the associative-commutative operator
-      <code>++</code> which is usually used to model multisets<a
-      href="#fn1" class="footnote-ref" id="fnref1"
-      role="doc-noteref"><sup>1</sup></a>.</p>
-      </dd>
-      <dt><code>natural-numbers</code>:</dt>
-      <dd>
-      This theory introduces the associative-commutative operator
-      <code>%+</code> and the public constant <code>%1</code> which are
-      used to model counters. It also introduces the sort
-      <code>nat</code> with which variables can be annotated like the
-      sort <code>pub $</code>: <code>n:nat</code> or <code>%n</code>.
-      Furthermore, the operator <code>%+</code> only accepts terms of
-      sort <code>nat</code> and is the only one to produce
-      <code>nat</code> terms. This guarantees, that any term of sort
-      <code>nat</code> is essentially a sum of <code>%1</code>. So all
-      natural numbers are public knowledge which speeds up Tamarin as no
-      attacker construction of a number has to be searched for.
-      </dd>
-      </dl>
-      <p>Note that these <code>nat</code> terms are only suited to model
-      small natural numbers like counters that are assumed to be
-      guessable by the attacker. To model big random numbers, it is
-      advised to use <code>fresh</code> variables.</p>
-      <p>In some protocols such as WPA-2, big natural numbers are
-      increased as a counter with a random start-point. For such models,
-      it is advised to use a pair <code>&lt;~x, %n&gt;</code> where
-      <code>~x</code> is the random start point and <code>%n</code> is
-      the guessable counter.</p>
-      <dl>
-      <dt><code>reliable-channel</code>:</dt>
-      <dd>
-      <p>This theory introduces support for reliable channel in the <a
-      href="006_protocol-specification-processes.html">process
-      calculus</a>. Messages on the channel (i.e., public name)
-      <code>'r'</code> are guaranteed to arrive eventually. There is
-      only one other channel, the public and unreliable channel
-      <code>'c'</code>. Note that multiple reliable channels can be
-      modelled using pattern matchting:</p>
-      <pre><code>  out(&#39;r&#39;,&lt;&#39;channelA&#39;,&#39;Hello&#39;)              
+            <dl>
+            <dt><code>multiset</code>:</dt>
+            <dd>
+            <p>This theory introduces the associative-commutative
+            operator <code>++</code> which is usually used to model
+            multisets<a href="#fn1" class="footnote-ref" id="fnref1"
+            role="doc-noteref"><sup>1</sup></a>.</p>
+            </dd>
+            <dt><code>natural-numbers</code>:</dt>
+            <dd>
+            This theory introduces the associative-commutative operator
+            <code>%+</code> and the public constant <code>%1</code>
+            which are used to model counters. It also introduces the
+            sort <code>nat</code> with which variables can be annotated
+            like the sort <code>pub $</code>: <code>n:nat</code> or
+            <code>%n</code>. Furthermore, the operator <code>%+</code>
+            only accepts terms of sort <code>nat</code> and is the only
+            one to produce <code>nat</code> terms. This guarantees, that
+            any term of sort <code>nat</code> is essentially a sum of
+            <code>%1</code>. So all natural numbers are public knowledge
+            which speeds up Tamarin as no attacker construction of a
+            number has to be searched for.
+            </dd>
+            </dl>
+            <p>Note that these <code>nat</code> terms are only suited to
+            model small natural numbers like counters that are assumed
+            to be guessable by the attacker. To model big random
+            numbers, it is advised to use <code>fresh</code>
+            variables.</p>
+            <p>In some protocols such as WPA-2, big natural numbers are
+            increased as a counter with a random start-point. For such
+            models, it is advised to use a pair
+            <code>&lt;~x, %n&gt;</code> where <code>~x</code> is the
+            random start point and <code>%n</code> is the guessable
+            counter.</p>
+            <dl>
+            <dt><code>reliable-channel</code>:</dt>
+            <dd>
+            <p>This theory introduces support for reliable channel in
+            the <a
+            href="006_protocol-specification-processes.html">process
+            calculus</a>. Messages on the channel (i.e., public name)
+            <code>'r'</code> are guaranteed to arrive eventually. There
+            is only one other channel, the public and unreliable channel
+            <code>'c'</code>. Note that multiple reliable channels can
+            be modelled using pattern matchting:</p>
+            <pre><code>  out(&#39;r&#39;,&lt;&#39;channelA&#39;,&#39;Hello&#39;)              
 | out(&#39;r&#39;,&lt;&#39;channelB&#39;,&#39;Bonjour&#39;)
 | in(&#39;r&#39;,&lt;&#39;channelA&#39;,x); event PrepareTea()
 | in(&#39;r&#39;,&lt;&#39;channelB&#39;,x); event PrepareCoffee()</code></pre>
-      </dd>
-      </dl>
-      <h2 id="sec:reserved-names">Reserved function symbol names</h2>
-      <p>Due to their use in built-in message theories, the following
-      function names cannot be user-defined: <code>mun</code>,
-      <code>one</code>, <code>exp</code>, <code>mult</code>,
-      <code>inv</code>, <code>pmult</code>, <code>em</code>.</p>
-      <p>If a theory contains any of these as user-defined function
-      symbol the parser will reject the file, stating which reserved
-      name was redeclared.</p>
-      <div id="refs" class="references csl-bib-body hanging-indent"
-      data-entry-spacing="0" role="list">
-      <div id="ref-Comon-LundhD05" class="csl-entry" role="listitem">
-      Comon-Lundh, Hubert, and Stéphanie Delaune. 2005. <span>“The
-      Finite Variant Property: How to Get Rid of Some Algebraic
-      Properties.”</span> In <em>RTA</em>, 294–307.
-      </div>
-      <div id="ref-DKK-csf26" class="csl-entry" role="listitem">
-      Dreier, Jannik, Elise Klein, and Steve Kremer. 2026.
-      <span>“Tamarin Unchained: Handling User-Defined AC
-      Operators.”</span> In <em><span>P</span>roceedings of the 39th
-      IEEE Computer Security Foundations Symposium (CSF’26)</em>.
-      Lisbon, Portugal: <span>IEEE</span> Computer Society Press.
-      </div>
-      </div>
-      <section id="footnotes"
-      class="footnotes footnotes-end-of-document" role="doc-endnotes">
-      <hr />
-      <ol>
-      <li id="fn1"><p>In earlier versions of Tamarin, this operator was
-      <code>+</code> which is still supported but deprecated. The reason
-      for this change is that in the end, we want to use <code>+</code>
-      for addition on natural numbers (instead of the current
-      <code>%+</code>).<a href="#fnref1" class="footnote-back"
-      role="doc-backlink">↩︎</a></p></li>
-      </ol>
-      </section>
-    </div>
+            </dd>
+            </dl>
+            <h2 id="sec:reserved-names">Reserved function symbol
+            names</h2>
+            <p>Due to their use in built-in message theories, the
+            following function names cannot be user-defined:
+            <code>mun</code>, <code>one</code>, <code>exp</code>,
+            <code>mult</code>, <code>inv</code>, <code>pmult</code>,
+            <code>em</code>.</p>
+            <p>If a theory contains any of these as user-defined
+            function symbol the parser will reject the file, stating
+            which reserved name was redeclared.</p>
+            <div id="refs"
+            class="references csl-bib-body hanging-indent"
+            data-entry-spacing="0" role="list">
+            <div id="ref-Comon-LundhD05" class="csl-entry"
+            role="listitem">
+            Comon-Lundh, Hubert, and Stéphanie Delaune. 2005. <span>“The
+            Finite Variant Property: How to Get Rid of Some Algebraic
+            Properties.”</span> In <em>RTA</em>, 294–307.
+            </div>
+            <div id="ref-DKK-csf26" class="csl-entry" role="listitem">
+            Dreier, Jannik, Elise Klein, and Steve Kremer. 2026.
+            <span>“Tamarin Unchained: Handling User-Defined AC
+            Operators.”</span> In <em><span>P</span>roceedings of the
+            39th IEEE Computer Security Foundations Symposium
+            (CSF’26)</em>. Lisbon, Portugal: <span>IEEE</span> Computer
+            Society Press.
+            </div>
+            </div>
+            <section id="footnotes"
+            class="footnotes footnotes-end-of-document"
+            role="doc-endnotes">
+            <hr />
+            <ol>
+            <li id="fn1"><p>In earlier versions of Tamarin, this
+            operator was <code>+</code> which is still supported but
+            deprecated. The reason for this change is that in the end,
+            we want to use <code>+</code> for addition on natural
+            numbers (instead of the current <code>%+</code>).<a
+            href="#fnref1" class="footnote-back"
+            role="doc-backlink">↩︎</a></p></li>
+            </ol>
+            </section>
+            <nav class="chapter-pagination" aria-label="Chapter navigation">
+                <a href="003_example.html" rel="prev"><span class="pagination-label">Previous chapter</span><b>3.</b> Initial
+Example</a>
+                        <a href="005_protocol-specification-rules.html" rel="next"><span class="pagination-label">Next chapter</span><b>5.</b> Model
+Specification using Rules</a>
+              </nav>
+          </main>
   </div>
 </body>
 

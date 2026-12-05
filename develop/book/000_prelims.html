@@ -4,69 +4,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tamarin Prover Manual</title>
-  <link rel="stylesheet" type="text/css" href="book.css">
-  <script src="book.js"></script>
-  <link rel="stylesheet" href="styles/github.css">
-  <!--    <script src="highlight.pack.js"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
--->
+  <title>Preliminaries – Tamarin Prover Manual</title>
+  <link rel="icon" href="../images/tamarin-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="book.css">
+  <script src="book.js" defer></script>
   </head>
 
-<body class="tamarindoc">
-  <!--[if lte IE 8]>
-    <div class="warning">
-        This old browser is unsupported and will most likely display funky
-        things.
-    </div>
-    <![endif]-->
-  <div id="nav">
-    <button id="toggle-nav">
-      <span class="sr-only">Toggle navigation</span>
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
+<body>
+  <a class="skip-link" href="#page">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="https://tamarin-prover.com/">
+      <img src="../images/tamarin-logo.svg" width="24" height="24" alt="">
+      TAMARIN Prover
+    </a>
+    <nav class="site-nav" aria-label="Tamarin website">
+      <a href="https://tamarin-prover.com/news.html">News</a>
+      <a href="https://tamarin-prover.com/software.html">Software</a>
+      <a href="https://tamarin-prover.com/documentation.html" class="active" aria-current="true">Documentation</a>
+      <a href="https://tamarin-prover.com/about.html">About</a>
+    </nav>
+    <button id="toggle-nav" type="button" aria-controls="toc" aria-expanded="false" hidden>
+      Chapters <span aria-hidden="true">☰</span>
     </button>
-  </div>
-  <div id='toc' class='mobile-hidden'>
-    <ul class='chapter'>
-      <!-- <li><a href='000_prelims.html'><b>0. </b>Preliminaries</a></li> -->
-      <li><a href='001_introduction.html'><b>1. </b> Introduction</a></li>
-      <li><a href='002_installation.html'><b>2. </b> Installation</a></li>
-      <li><a href='003_example.html'><b>3. </b> First Example</a></li>
-      <li><a href='004_cryptographic-messages.html'><b>4. </b> Cryptographic Messages</a></li>
-      <li><a href='005_protocol-specification-rules.html'><b>5. </b> Protocol Specification using Rules</a></li>
-      <li><a href='006_protocol-specification-processes.html'><b>6. </b> Protocol Specification using Processes</a></li>
-      <li><a href='007_property-specification.html'><b>7. </b> Property Specification</a></li>
-      <li><a href='008_accountability.html'><b>8. </b> Accountability</a></li>
-      <li><a href='009_precomputation.html'><b>9. </b> Precomputation</a></li>
-      <li><a href='010_modeling-issues.html'><b>10. </b> Modeling Issues</a></li>
-      <li><a href='011_advanced-features.html'><b>11. </b> Advanced Features</a></li>
-      <li><a href='012_case-studies.html'><b>12.</b> Case Studies</a></li>
-      <li><a href='013_toolchains.html'><b>13.</b> Toolchains</a></li>
-      <li><a href='014_limitations.html'><b>14.</b> Limitations</a></li>
-      <li><a href='015_contact-and-further-reading.html'><b>15.</b> Contact Information and Further Reading</a></li>
-      <li><a href='016_syntax_description.html'><b>16.</b> Syntax Description</a></li>
+  </header>
+  <nav id="toc" aria-label="Manual chapters">
+    <p class="toc-title"><a href="001_introduction.html">Manual for the
+development branch</a></p>
+    <p class="toc-links"><a href="../tex/tamarin-manual.pdf">PDF version</a></p>
+    <ul class="chapter">
+            <li><a href="001_introduction.html"><b>1.</b> Introduction</a>
+              </li>
+            <li><a href="002_installation.html"><b>2.</b> Installation</a>
+              </li>
+            <li><a href="003_example.html"><b>3.</b> Initial Example</a>
+              </li>
+            <li><a href="004_cryptographic-messages.html"><b>4.</b> Cryptographic
+Messages</a>
+              </li>
+            <li><a href="005_protocol-specification-rules.html"><b>5.</b> Model
+Specification using Rules</a>
+              </li>
+            <li><a href="006_protocol-specification-processes.html"><b>6.</b> Model
+Specification using Processes</a>
+              </li>
+            <li><a href="007_property-specification.html"><b>7.</b> Property
+Specification</a>
+              </li>
+            <li><a href="008_accountability.html"><b>8.</b> Accountability</a>
+              </li>
+            <li><a href="009_precomputation.html"><b>9.</b> Precomputation:
+refining sources</a>
+              </li>
+            <li><a href="010_modeling-issues.html"><b>10.</b> Modeling
+Issues</a>
+              </li>
+            <li><a href="011_advanced-features.html"><b>11.</b> Advanced
+Features</a>
+              </li>
+            <li><a href="012_case-studies.html"><b>12.</b> Case
+Studies</a>
+              </li>
+            <li><a href="013_toolchains.html"><b>13.</b> Toolchains</a>
+              </li>
+            <li><a href="014_limitations.html"><b>14.</b> Limitations</a>
+              </li>
+            <li><a href="015_contact-and-further-reading.html"><b>15.</b> Contact
+and Further Reading</a>
+              </li>
+            <li><a href="016_syntax_description.html"><b>16.</b> Syntax
+Description</a>
+              </li>
+          </ul>
+    <ul class="site-links" aria-label="Tamarin website">
+      <li><a href="https://tamarin-prover.com/news.html">News</a></li>
+      <li><a href="https://tamarin-prover.com/software.html">Software</a></li>
+      <li><a href="https://tamarin-prover.com/documentation.html">Documentation</a></li>
+      <li><a href="https://tamarin-prover.com/about.html">About</a></li>
     </ul>
-  </div>
-  <div id='page-wrapper'>
-    <div id='page'>
-      <p class="halfbreak">
-      </p>
-      <h1 id="preliminaries">Preliminaries</h1>
-      <p>Please ensure that all of us follow these instructions, so we
-      end up with a document that is consistent and as easy to read as
-      possible.</p>
-      <p>We aim to write this document using American English.</p>
-      <h2 id="protocol-notation">Protocol notation</h2>
-      <p>We will use spthy description for all protocols. In the
-      introduction, we can additionally(!), give mathematical notation
-      for the first few examples. Also ensure all protocols are
-      available as executable spthy files, and are stored in the
-      sub-directory <code>code</code> of the repository for easy
-      distribution. The best way to ensure everything fits together is
-      to include the spthy files as follows.</p>
-      <pre class="autognp"><code>theory ex1 begin
+  </nav>
+  <div id="page-wrapper">
+    <main id="page" tabindex="-1">
+            <p class="version-banner">This manual describes the development branch
+        of Tamarin, which may differ from the latest release. Read
+        <a href="https://tamarin-prover.com/manual/master/book/000_prelims.html">this page in the manual for the latest release</a>.</p>
+            <h1 id="preliminaries">Preliminaries</h1>
+            <p>Please ensure that all of us follow these instructions,
+            so we end up with a document that is consistent and as easy
+            to read as possible.</p>
+            <p>We aim to write this document using American English.</p>
+            <h2 id="protocol-notation">Protocol notation</h2>
+            <p>We will use spthy description for all protocols. In the
+            introduction, we can additionally(!), give mathematical
+            notation for the first few examples. Also ensure all
+            protocols are available as executable spthy files, and are
+            stored in the sub-directory <code>code</code> of the
+            repository for easy distribution. The best way to ensure
+            everything fits together is to include the spthy files as
+            follows.</p>
+            <pre class="autognp"><code>theory ex1 begin
 
 /*
  * Protocol:     Diffie-Hellman with MAC
@@ -102,22 +137,23 @@ lemma Accept_Secret_Counter:
   &quot;∀ #i #j tid key. Accept(tid, key) @ i &amp; K(key) @ j ==&gt; F&quot;
 
 end</code></pre>
-      <p>You can also include a slice of a file.</p>
-      <pre class="autognp"><code>builtins: diffie-hellman
+            <p>You can also include a slice of a file.</p>
+            <pre class="autognp"><code>builtins: diffie-hellman
 functions: mac/2, g/0, shk/0 [private]</code></pre>
-      <h2 id="indexing">Indexing</h2>
-      <p>Use LaTeX’s indexing capability with the keyword index{Index}.
-      For example, we talk about makeindex here.</p>
-      <h2 id="intended-audience">Intended Audience</h2>
-      <p>This is a user manual, not a scientific paper. The goal is not
-      to explain the scientific merits of Tamarin, but to explain how to
-      use Tamarin to somebody that has not used Tamarin before, or
-      somebody that has used it before and wants to know about more
-      advanced features. We assume that the reader is a computer
-      scientist and has some basic background knowledge in logic and
-      programming, but is not an expert in formal methods or security.
-      This includes students, people from industry and researchers.</p>
-    </div>
+            <h2 id="indexing">Indexing</h2>
+            <p>Use LaTeX’s indexing capability with the keyword
+            index{Index}. For example, we talk about makeindex here.</p>
+            <h2 id="intended-audience">Intended Audience</h2>
+            <p>This is a user manual, not a scientific paper. The goal
+            is not to explain the scientific merits of Tamarin, but to
+            explain how to use Tamarin to somebody that has not used
+            Tamarin before, or somebody that has used it before and
+            wants to know about more advanced features. We assume that
+            the reader is a computer scientist and has some basic
+            background knowledge in logic and programming, but is not an
+            expert in formal methods or security. This includes
+            students, people from industry and researchers.</p>
+          </main>
   </div>
 </body>
 
