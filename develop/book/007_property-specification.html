@@ -261,6 +261,18 @@ lemma one_smaller_two:
             <pre><code>lemma secrecy:
   &quot;All x #i.
     Secret(x) @i ==&gt; not (Ex #j. K(x)@j)&quot;</code></pre>
+            <p>Properties should refer to the adversary’s knowledge
+            using <code>K</code> only. The facts <code>KU</code> and
+            <code>KD</code> are only defined by Tamarin’s current
+            algorithm: they have no well-defined meaning in the
+            semantics, and their meaning might change in future
+            versions. Tamarin therefore reports a wellformedness warning
+            when a lemma or a restriction uses <code>KU</code> or
+            <code>KD</code>. Lemmas marked <code>sources</code>,
+            <code>reuse</code> or <code>diff_reuse</code> are exempt.
+            See <a href="010_modeling-issues.html#sec:ku-kd-facts">KU
+            and KD Facts in Lemmas and Restrictions</a> for an example
+            of the warning.</p>
             <p><strong>Example.</strong> The following Tamarin theory
             specifies a simple one-message protocol. Agent
             <code>A</code> sends a message encrypted with agent

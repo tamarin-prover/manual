@@ -385,6 +385,49 @@ but no rule has such an action.
             Generally, it is good practice to double check that the
             facts that are used in the lemmas appear in the relevant
             protocol rules as actions.</p>
+            <h3 id="sec:ku-kd-facts">KU and KD Facts in Lemmas and
+            Restrictions</h3>
+            <p>Next, we use <code>KU</code> instead of <code>K</code> in
+            the lemma <code>nonce_secret</code>.</p>
+            <pre class="tamarin"><code>// WARNING: this lemma illustrates a warning message
+lemma nonce_secret: 
+    &quot;All m #i #j. Secret(m) @i &amp; KU(m) @j ==&gt; F&quot;</code></pre>
+            <p>We get the following warning:</p>
+            <pre><code>/*
+WARNING: the following wellformedness checks failed!
+
+KU and KD facts in lemmas and restrictions
+==========================================
+
+The facts KU and KD are only defined by Tamarin&#39;s current algorithm. They
+have no well-defined meaning in the semantics. Use K to specify properties,
+and use KU and KD only in sources lemmas and reuse lemmas.
+
+  Lemma `nonce_secret&#39; uses KU.
+*/</code></pre>
+            <p>The action fact <code>K</code> is defined by Tamarin’s
+            semantics: it is the action of the built-in rule
+            <code>isend</code>, so <code>K(m) @ j</code> holds if the
+            adversary sends the message <code>m</code> to the protocol
+            at timepoint <code>j</code>. In contrast, <code>KU</code>
+            and <code>KD</code> are only defined by the algorithm that
+            Tamarin currently uses to construct proofs, so the meaning
+            of a formula that uses them might change in future versions.
+            Tamarin therefore reports each lemma and each restriction
+            that uses <code>KU</code> or <code>KD</code>. To fix the
+            warning, state the property with <code>K</code>, as in the
+            original lemma <code>nonce_secret</code>.</p>
+            <p>Lemmas marked <code>sources</code>, <code>reuse</code> or
+            <code>diff_reuse</code> are exempt and may use
+            <code>KU</code> and <code>KD</code> freely. If Tamarin
+            verifies all lemmas, the properties that are stated with
+            <code>K</code> hold independently of the exact meaning of
+            <code>KU</code> and <code>KD</code>. Restrictions are never
+            exempt, because a restriction changes the set of traces that
+            every lemma is checked against. This includes <a
+            href="005_protocol-specification-rules.html#sec:embeddedrestrictions">embedded
+            restrictions</a>, which the warning lists under the name
+            <code>Restr_&lt;rule&gt;_&lt;n&gt;</code>.</p>
             <h3 id="undeclared-function-symbols">Undeclared function
             symbols</h3>
             <p>If we omit the line</p>
